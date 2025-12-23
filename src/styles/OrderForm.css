@@ -1,0 +1,110 @@
+/* Container for the whole order form page */
+.order-form-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+  background-color: #f5f5f5;
+  min-height: 100vh;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* Main card containing image + form */
+.order-card {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* image on left, form on right */
+  background-color: #fff;
+  border-radius: 15px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  max-width: 900px;
+  width: 100%;
+}
+
+/* Product image section */
+.order-card-image {
+  background-color: #f8f8f8;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.order-card-image img {
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+/* Order form section */
+.order-form {
+  padding: 30px 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.order-form h2 {
+  font-size: 1.6rem;
+  color: #222;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+/* Form inputs */
+.order-form input,
+.order-form textarea {
+  width: 100%;
+  padding: 12px 15px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+  transition: all 0.2s ease;
+}
+
+.order-form input:focus,
+.order-form textarea:focus {
+  border-color: #0070f3;
+  outline: none;
+  box-shadow: 0 0 5px rgba(0, 112, 243, 0.3);
+}
+
+.order-form textarea {
+  resize: none;
+  min-height: 80px;
+}
+
+/* Submit button */
+.order-form button {
+  padding: 12px;
+  border-radius: 8px;
+  border: none;
+  background: #0070f3;
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.order-form button:hover {
+  background: #005ccc;
+  transform: translateY(-2px);
+}
+
+/* Responsive: stack image and form on smaller screens */
+@media (max-width: 768px) {
+  .order-card {
+    grid-template-columns: 1fr; /* stack vertically */
+  }
+
+  .order-card-image {
+    padding: 15px;
+  }
+
+  .order-form {
+    padding: 20px 15px;
+  }
+}

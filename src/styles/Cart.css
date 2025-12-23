@@ -1,0 +1,142 @@
+.cart-page {
+  padding: 20px;
+  max-width: 500px;   /* 👈 width reduce */
+  margin: auto;
+}
+
+.cart-page h2 {
+  text-align: center;
+  margin-bottom: 25px;
+  font-size: 26px;
+  color: #333;
+}
+
+/* Cart Items Layout */
+.cart-items {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Each Cart Item */
+.cart-item {
+  display: flex;
+  gap: 20px;
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 15px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease;
+}
+
+.cart-item:hover {
+  transform: translateY(-3px);
+}
+
+/* Product Image */
+.cart-item img {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid #eee;
+}
+
+/* Product Info */
+.cart-item-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.cart-item-info h3 {
+  margin: 0;
+  font-size: 18px;
+  color: #222;
+}
+
+.cart-item-info p {
+  margin: 5px 0;
+  font-size: 14px;
+  color: #555;
+}
+
+/* Price highlight */
+.cart-item-info p:nth-child(2) {
+  font-weight: bold;
+  font-size: 16px;
+  color: #0d6efd;
+}
+
+/* Remove Button */
+.remove-btn {
+  align-self: flex-start;
+  background: linear-gradient(135deg, #ff4d4d, #d63031);
+  color: #fff;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.remove-btn:hover {
+  background: linear-gradient(135deg, #d63031, #b71c1c);
+  transform: scale(1.05);
+}
+
+/* Empty Cart Style */
+.cart-page h2:only-child {
+  text-align: center;
+  margin-top: 100px;
+  color: #999;
+}
+
+/* Mobile Responsive */
+@media (max-width: 600px) {
+  .cart-item {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .cart-item img {
+    width: 100px;
+    height: 100px;
+  }
+
+  .remove-btn {
+    align-self: center;
+  }
+}
+.cart-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.order-btn {
+  background: linear-gradient(135deg, #0d6efd, #084298);
+  color: white;
+  border: none;
+  padding: 8px 18px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+.order-btn:hover {
+  transform: scale(1.05);
+}
+
+.remove-btn {
+  background: linear-gradient(135deg, #ff4d4d, #c0392b);
+  color: white;
+  border: none;
+  padding: 8px 18px;
+  border-radius: 20px;
+  cursor: pointer;
+}

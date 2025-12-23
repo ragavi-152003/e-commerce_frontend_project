@@ -1,0 +1,148 @@
+/* .product-card {
+  border: 1px solid #ccc;
+  padding: 10px;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.product-buttons {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+.btn {
+  padding: 8px 15px;
+  border: none;
+  cursor: pointer;
+  border-radius: 5px;
+  font-weight: bold;
+}
+
+.add-to-cart {
+  background-color: #28a745;
+  color: white;
+}
+
+.add-to-cart:hover {
+  background-color: #218838;
+}
+
+.order-now {
+  background-color: #007bff;
+  color: white;
+}
+
+.order-now:hover {
+  background-color: #0069d9;
+} */
+.modern-card {
+  position: relative;
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+  transition: 0.3s;
+}
+
+.modern-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+}
+
+/* DISCOUNT */
+.discount-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: #ff5722;
+  color: white;
+  font-size: 12px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-weight: bold;
+}
+
+/* IMAGE */
+.modern-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+/* BODY */
+.card-body {
+  padding: 14px;
+  text-align: center;
+}
+
+.card-body h3 {
+  font-size: 16px;
+  margin-bottom: 4px;
+}
+
+/* RATING */
+.rating {
+  color: #ffb400;
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+/* PRICE */
+.price {
+  font-size: 18px;
+  font-weight: bold;
+  color: #ff5722;
+}
+
+.old-price {
+  font-size: 13px;
+  color: #999;
+  text-decoration: line-through;
+  margin-left: 6px;
+}
+
+/* STOCK */
+.stock {
+  font-size: 13px;
+  color: #666;
+  margin: 6px 0;
+}
+
+/* BUTTONS */
+.btn-group {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.btn-group button,
+.view-btn {
+  flex: 1;
+  padding: 8px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.btn-group button {
+  background: #28a745;
+  color: white;
+}
+
+.btn-group button:hover {
+  background: #218838;
+}
+
+.view-btn {
+  background: #007bff;
+  color: white;
+  text-decoration: none;
+  text-align: center;
+}
+
+.view-btn:hover {
+  background: #0069d9;
+}
