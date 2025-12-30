@@ -1,81 +1,42 @@
-import React, { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
+import { useEffect, useState } from "react";
 import { getProduct } from "../services/api";
 import { useCart } from "../context/CartContext";
 
-export default function ProductDetail() {
-  const { slug } = useParams();
-  const [product, setProduct] = useState(null);
-  const [loading, setLoading] = useState(true);
-
+const ProductDetail = () => {
+  const { id } = useParams();
   const { addToCart } = useCart();
 
-  const [blink, setBlink] = useState(false);  // 👈 ADDED
+  const [product, setProduct] = useState(null);
 
   useEffect(() => {
-    getProduct(slug)
-      .then((res) => setProduct(res.data))
-      .catch((err) => console.error("Product Error:", err))
-      .finally(() => setLoading(false));
-  }, [slug]);
+    getProduct(id).then((res) => setProduct(res.data));
+  }, [id]);
 
-  if (loading) return <p>Loading product...</p>;
-  if (!product) return <p>Product not found</p>;
-
-  const handleAddToCart = () => {
-    addToCart(product);
-
-    setBlink(true);       // Start blink
-    setTimeout(() => setBlink(false), 500);  // Stop after 0.5 sec
-  };
+  if (!product) return <p>Loading...</p>;
 
   const imageUrl =
-    product.image && product.image.startsWith("http")
+    product.image?.startsWith("http")
       ? product.image
-      : product.image
-      ? `http://127.0.0.1:8000${product.image}`
-      : "/placeholder.png";
+      : `http://127.0.0.1:8000${product.image}`;
 
   return (
-    <div style={{ padding: 20, maxWidth: 900, margin: "0 auto" }}>
-      <div style={{ display: "flex", gap: 30 }}>
-        
-        <img
-          src={imageUrl}
-          alt={product.name}
-          style={{ width: 350, height: 350, objectFit: "cover", borderRadius: 10 }}
-        />
+    <div style={{ padding: 30 }}>
+      <img src={imageUrl} width="300" />
+      <h2>{product.name}</h2>
+      <p>₹{product.price}</p>
+      <p>Stock: {product.stock}</p>
 
-        <div>
-          <h2>{product.name}</h2>
-          <p style={{ fontSize: 18 }}>{product.description}</p>
-
-          <p style={{ fontSize: 22, fontWeight: "bold" }}>₹{product.price}</p>
-          <p><b>Stock:</b> {product.stock}</p>
-
-          {/* 🔥 ADD TO CART WITH BLINK EFFECT */}
-          <button
-            onClick={handleAddToCart}
-            style={{
-              marginTop: 20,
-              backgroundColor: "#ff9f00",
-              color: "white",
-              border: "none",
-              padding: "12px 24px",
-              fontSize: "16px",
-              borderRadius: 6,
-              cursor: "pointer",
-              transition: "0.2s",
-
-              // 👇 BLINK EFFECT STYLE  
-              boxShadow: blink ? "0 0 20px 5px gold" : "none",
-              transform: blink ? "scale(1.05)" : "scale(1)",
-            }}
-          >
-            Add to Cart 🛒
-          </button>
-        </div>
-      </div>
+      <button
+        onClick={() => {
+          addToCart(product);
+          alert("Product added to cart 🛒");
+        }}
+      >
+        Add to Cart
+      </button>
     </div>
   );
-}
+};
+
+export default ProductDetail;

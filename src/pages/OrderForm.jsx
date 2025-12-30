@@ -30,6 +30,8 @@ const OrderForm = () => {
       name: form.name,
       address: form.address,
       total_price: product.price,
+      product_name: product.name,
+      product_image: product.image,
     };
 
     console.log("ORDER DATA:", orderData);

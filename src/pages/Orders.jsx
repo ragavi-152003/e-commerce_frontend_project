@@ -116,16 +116,27 @@ const Orders = () => {
     <div className="orders-page">
       <h2>My Orders</h2>
 
-      {orders.length === 0 && (
-        <p className="no-orders">No orders found</p>
-      )}
+      {orders.length === 0 && <p className="no-orders">No orders found</p>}
 
       {orders.map((order) => (
         <div className="order-list-card" key={order.id}>
           <div className="order-left">
-            <h4>Order #{order.id}</h4>
+            <h4>Order {order.id}</h4>
             <p><b>Name:</b> {order.name}</p>
             <p><b>Address:</b> {order.address}</p>
+            {order.product_image && (
+              <img
+                src={`http://127.0.0.1:8000${order.product_image}`}
+                alt={order.product_name}
+                className="order-image"
+              />
+            )}
+
+            {order.product_name && (
+              <p><b>Product:</b> {order.product_name}</p>
+            )}
+
+            {order.product_name && <p><b>Product:</b> {order.product_name}</p>}
           </div>
 
           <div className="order-right">

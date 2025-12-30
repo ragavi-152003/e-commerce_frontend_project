@@ -98,36 +98,20 @@ export default function Home() {
       <div className="section">
         <h2>Top Categories</h2>
         <div className="category-grid">
-          {categories.map((c, i) => (
-            <div key={i} className="card category-card">
-              <img src={c.img} alt={c.name} />
-              <h4>{c.name}</h4>
-            </div>
-          ))}
+          {categories.map((c) => (
+  <div
+    key={c.id}
+    className="card category-card"
+    onClick={() => navigate(`/products?category=${c.id}`)}
+    style={{ cursor: "pointer" }}
+  >
+    <img src={c.img} alt={c.name} />
+    <h4>{c.name}</h4>
+  </div>
+))}
+
         </div>
       </div>
-
-      {/* 🔥 BACKEND PRODUCTS (IMPORTANT) */}
-      {/* <div className="section">
-        <h2>Latest Products</h2>
-
-        <div className="product-grid">
-          {products.map((p) => (
-            <div key={p.id} className="card product-card">
-              <img src={p.image} alt={p.name} />
-              <h4>{p.name}</h4>
-              <p className="price">₹{p.price}</p>
-              <p className="stock">Stock: {p.stock}</p>
-            </div>
-          ))}
-        </div>
-
-        <div style={{ textAlign: "center", marginTop: "20px" }}>
-          <Link to="/products" className="shop-btn">
-            View All Products →
-          </Link>
-        </div>
-      </div> */}
 
       {/* POPULAR BRANDS */}
       <section className="brands-section">
